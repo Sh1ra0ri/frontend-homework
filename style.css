@@ -30,6 +30,7 @@ a {
 
 .hero {
   position: relative;
+  overflow: hidden;
   height: 712px;
   background-color: #e1ff8f;
 }
@@ -131,6 +132,42 @@ a {
   right: 455px;
 }
 
+/* ticker */
+
+.ticker {
+  overflow: hidden;
+  height: 88px;
+  color: #202027;
+  background-color: #bcec30;
+}
+
+.ticker__list {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 23px;
+  list-style: none;
+}
+
+.ticker__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__item::after {
+  content: "";
+  width: 30px;
+  height: 35px;
+  margin: 0 55px;
+  background: url("img/ticker-star.svg") center / contain no-repeat;
+}
+
 /* about */
 
 .about {
@@ -150,10 +187,6 @@ a {
   font-size: 64px;
   font-weight: 700;
   line-height: 1.2;
-}
-
-.about__title-text--mobile {
-  display: none;
 }
 
 .about__text {
@@ -230,14 +263,6 @@ a {
   font-size: 32px;
   font-weight: 700;
   line-height: 1.25;
-}
-
-.game-card__text {
-  display: none;
-}
-
-.game-card__button {
-  display: none;
 }
 
 /* games */
@@ -452,68 +477,28 @@ a {
 
   /* about */
 
-  .about__container {
-    width: auto;
-    max-width: 600px;
-    padding: 52px 16px 16px;
-  }
-
-  .about__title {
-    font-size: 40px;
-    line-height: 1.25;
-  }
-
-  .about__title-text--desktop {
+  .about {
     display: none;
   }
 
-  .about__title-text--mobile {
-    display: inline;
+  /* ticker */
+
+  .ticker {
+    height: 50px;
   }
 
-  .about__text {
-    display: none;
+  .ticker__list {
+    padding-left: 20px;
   }
 
-  .about__list {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    margin-top: 50px;
-  }
-
-  .about__item--raised {
-    margin-top: 0;
-  }
-
-  .about__decor {
-    display: none;
-  }
-
-  /* game-card */
-
-  .game-card__body {
-    padding: 24px 30px 30px;
-  }
-
-  .game-card__tag {
-    display: none;
-  }
-
-  .game-card__title {
-    margin-top: 0;
-  }
-
-  .game-card__text {
-    display: block;
-    margin-top: 10px;
+  .ticker__item {
     font-size: 16px;
-    font-weight: 500;
-    line-height: 1.4;
   }
 
-  .game-card__button {
-    display: block;
-    margin-top: 32px;
+  .ticker__item::after {
+    width: 18px;
+    height: 21px;
+    margin: 0 28px;
   }
 
   /* games */
@@ -521,7 +506,7 @@ a {
   .games__container {
     width: auto;
     max-width: 600px;
-    padding: 50px 16px 60px;
+    padding: 52px 16px 16px;
   }
 
   .games__title {
@@ -564,6 +549,14 @@ a {
     flex: none;
     width: 100%;
     height: auto;
+  }
+
+  .game__break {
+    display: none;
+  }
+
+  .game__text--narrow {
+    max-width: 235px;
   }
 
   .games__decor {
