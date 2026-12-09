@@ -33,8 +33,95 @@ function startQuiz() {
   alert("Правильных ответов: " + correctCount);
 }
 
-// Связь игры с сайтом: кнопка «Играть!» в карточке «Простая викторина»
+// Игра «Угадай число»
+function startGuessNumber() {
+  const secretNumber = Math.floor(Math.random() * 100) + 1;
+  let guess;
+
+  while (guess !== secretNumber) {
+    const answer = prompt("Угадайте число от 1 до 100");
+
+    // Нажали «Отмена» — игра прекращается
+    if (answer === null) {
+      return;
+    }
+
+    guess = Number(answer);
+
+    if (guess > secretNumber) {
+      alert("Загаданное число меньше");
+    } else if (guess < secretNumber) {
+      alert("Загаданное число больше");
+    }
+  }
+
+  alert("Вы угадали! Загаданное число: " + secretNumber);
+}
+
+// Игра «Простая арифметика»
+function startArithmetic() {
+  const a = Math.floor(Math.random() * 10) + 1;
+  const b = Math.floor(Math.random() * 10) + 1;
+  const operation = Math.floor(Math.random() * 4);
+  let task;
+  let correctAnswer;
+
+  if (operation === 0) {
+    task = a + " + " + b;
+    correctAnswer = a + b;
+  } else if (operation === 1) {
+    task = a + " - " + b;
+    correctAnswer = a - b;
+  } else if (operation === 2) {
+    task = a + " * " + b;
+    correctAnswer = a * b;
+  } else {
+    // Делим произведение на b, чтобы ответ был целым числом
+    task = a * b + " / " + b;
+    correctAnswer = a;
+  }
+
+  const answer = prompt("Решите пример: " + task);
+
+  if (Number(answer) === correctAnswer) {
+    alert("Верно!");
+  } else {
+    alert("Ошибка. Правильный ответ: " + correctAnswer);
+  }
+}
+
+// Игра «Переверни текст»
+function startReverseText() {
+  const text = prompt("Введите текст, который нужно перевернуть");
+
+  if (text === null) {
+    return;
+  }
+
+  const reversedText = text.split("").reverse().join("");
+  alert("Перевернутый текст: " + reversedText);
+}
+
+// Связь игр с сайтом: кнопки «Играть!» в карточках блока «Мини-игры»
+const guessButton = document.querySelector('[data-game="guess"]');
+const arithmeticButton = document.querySelector('[data-game="arithmetic"]');
+const reverseButton = document.querySelector('[data-game="reverse"]');
 const quizButton = document.querySelector('[data-game="quiz"]');
+
+guessButton.addEventListener("click", function (event) {
+  event.preventDefault();
+  startGuessNumber();
+});
+
+arithmeticButton.addEventListener("click", function (event) {
+  event.preventDefault();
+  startArithmetic();
+});
+
+reverseButton.addEventListener("click", function (event) {
+  event.preventDefault();
+  startReverseText();
+});
 
 quizButton.addEventListener("click", function (event) {
   event.preventDefault();
