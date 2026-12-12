@@ -1,51 +1,75 @@
-console.log('js'.toUpperCase());
+const people = [
+    { name: 'Глеб', age: 29 },
+    { name: 'Анна', age: 17 },
+    { name: 'Олег', age: 7 },
+    { name: 'Оксана', age: 47 }
+];
 
-function filterStrings(arr, str) {
-    return arr.filter(item => item.toLowerCase().startsWith(str.toLowerCase()));
+console.log(people.sort((a, b) => a.age - b.age));
+
+
+function isPositive(number) {
+    return number > 0;
 }
 
-console.log(filterStrings(['JavaScript', 'Java', 'Python', 'JSON'], 'ja'));
-
-console.log(Math.floor(32.58884));
-console.log(Math.ceil(32.58884));
-console.log(Math.round(32.58884));
-
-console.log(Math.min(52, 53, 49, 77, 21, 32));
-console.log(Math.max(52, 53, 49, 77, 21, 32));
-
-function randomNumber() {
-    console.log(Math.floor(Math.random() * 10) + 1);
+function isMale(person) {
+    return person.gender === 'male';
 }
 
-randomNumber();
+function filter(arr, ruleFunction) {
+    const output = [];
 
-function randomArray(num) {
-    const arr = [];
-    for (let i = 0; i < num / 2; i++) {
-        arr.push(Math.floor(Math.random() * (num + 1)));
+    for (let i = 0; i < arr.length; i++) {
+        if (ruleFunction(arr[i])) {
+            output.push(arr[i]);
+        }
     }
-    return arr;
+
+    return output;
 }
 
-console.log(randomArray(10));
+console.log(filter([3, -4, 1, 9], isPositive));
 
-function randomInRange(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+const peopleByGender = [
+    { name: 'Глеб', gender: 'male' },
+    { name: 'Анна', gender: 'female' },
+    { name: 'Олег', gender: 'male' },
+    { name: 'Оксана', gender: 'female' }
+];
+
+console.log(filter(peopleByGender, isMale));
+
+
+const intervalId = setInterval(() => {
+    console.log(new Date());
+}, 3000);
+
+setTimeout(() => {
+    clearInterval(intervalId);
+    console.log('30 секунд прошло');
+}, 30000);
+
+
+function delayForSecond(callback) {
+    setTimeout(callback, 1000);
 }
 
-console.log(randomInRange(1, 10));
+delayForSecond(function () {
+    console.log('Привет, Глеб!');
+});
 
-console.log(new Date());
 
-const currentDate = new Date();
-currentDate.setDate(currentDate.getDate() + 73);
-console.log(currentDate);
-
-function formatDate(date) {
-    const days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
-    const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-
-    return `Дата: ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()} — это ${days[date.getDay()]}. Время: ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
+function delayForSecondWithMessage(cb) {
+    setTimeout(() => {
+        console.log('Прошла одна секунда');
+        if (cb) {
+            cb();
+        }
+    }, 1000);
 }
 
-console.log(formatDate(new Date()));
+function sayHi(name) {
+    console.log(`Привет, ${name}!`);
+}
+
+delayForSecondWithMessage(() => sayHi('Глеб'));

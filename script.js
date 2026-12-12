@@ -102,10 +102,46 @@ function startReverseText() {
   alert("Перевернутый текст: " + reversedText);
 }
 
+// Игра «Камень, ножницы, бумага»
+function startRockPaperScissors() {
+  const choices = ["камень", "ножницы", "бумага"];
+  const answer = prompt("Ваш выбор: камень, ножницы или бумага?");
+
+  // Нажали «Отмена» — игра прекращается
+  if (answer === null) {
+    return;
+  }
+
+  const userChoice = answer.toLowerCase();
+
+  if (userChoice !== "камень" && userChoice !== "ножницы" && userChoice !== "бумага") {
+    alert("Нужно ввести: камень, ножницы или бумага");
+    return;
+  }
+
+  const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+  let result;
+
+  if (userChoice === computerChoice) {
+    result = "Ничья";
+  } else if (
+    (userChoice === "камень" && computerChoice === "ножницы") ||
+    (userChoice === "ножницы" && computerChoice === "бумага") ||
+    (userChoice === "бумага" && computerChoice === "камень")
+  ) {
+    result = "Победа!";
+  } else {
+    result = "Поражение";
+  }
+
+  alert("Ваш выбор: " + userChoice + "\nВыбор компьютера: " + computerChoice + "\n" + result);
+}
+
 // Связь игр с сайтом: кнопки «Играть!» в карточках блока «Мини-игры»
 const guessButton = document.querySelector('[data-game="guess"]');
 const arithmeticButton = document.querySelector('[data-game="arithmetic"]');
 const reverseButton = document.querySelector('[data-game="reverse"]');
+const rockPaperScissorsButton = document.querySelector('[data-game="rock-paper-scissors"]');
 const quizButton = document.querySelector('[data-game="quiz"]');
 
 guessButton.addEventListener("click", function (event) {
@@ -121,6 +157,11 @@ arithmeticButton.addEventListener("click", function (event) {
 reverseButton.addEventListener("click", function (event) {
   event.preventDefault();
   startReverseText();
+});
+
+rockPaperScissorsButton.addEventListener("click", function (event) {
+  event.preventDefault();
+  startRockPaperScissors();
 });
 
 quizButton.addEventListener("click", function (event) {
