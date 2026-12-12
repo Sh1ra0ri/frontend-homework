@@ -64,7 +64,8 @@ a {
 .button {
   display: inline-block;
   min-width: 244px;
-  padding: 22px 0;
+  padding: 21px 0;
+  border: 1px solid #202027;
   border-radius: 100px;
   text-align: center;
   font-size: 18px;
@@ -72,6 +73,12 @@ a {
   line-height: 1.2;
   color: #ffffff;
   background-color: #202027;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.button:hover {
+  color: #202027;
+  background-color: transparent;
 }
 
 .hero__button {
@@ -237,6 +244,11 @@ a {
   border-radius: 24px;
   color: #202027;
   background-color: #ffffff;
+  transition: transform 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
 }
 
 .game-card__image {
@@ -421,7 +433,7 @@ a {
 
   .button {
     display: block;
-    padding: 17px 0;
+    padding: 16px 0;
     font-size: 16px;
     line-height: 20px;
     text-align: center;

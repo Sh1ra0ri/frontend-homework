@@ -1,37 +1,75 @@
-console.log("Привет");
-console.log("Привет");
+const people = [
+    { name: 'Глеб', age: 29 },
+    { name: 'Анна', age: 17 },
+    { name: 'Олег', age: 7 },
+    { name: 'Оксана', age: 47 }
+];
 
-for (let i = 1; i <= 5; i++) {
-    console.log(i);
+console.log(people.sort((a, b) => a.age - b.age));
+
+
+function isPositive(number) {
+    return number > 0;
 }
 
-for (let i = 7; i <= 22; i++) {
-    console.log(i);
+function isMale(person) {
+    return person.gender === 'male';
 }
 
-const obj = {
-    "Коля": "200",
-    "Вася": "300",
-    "Петя": "400"
-};
+function filter(arr, ruleFunction) {
+    const output = [];
 
-for (let key in obj) {
-    console.log(`${key} — зарплата ${obj[key]} долларов`);
+    for (let i = 0; i < arr.length; i++) {
+        if (ruleFunction(arr[i])) {
+            output.push(arr[i]);
+        }
+    }
+
+    return output;
 }
 
-let n = 1000;
-let num = 0;
+console.log(filter([3, -4, 1, 9], isPositive));
 
-while (n >= 50) {
-    n /= 2;
-    num++;
+const peopleByGender = [
+    { name: 'Глеб', gender: 'male' },
+    { name: 'Анна', gender: 'female' },
+    { name: 'Олег', gender: 'male' },
+    { name: 'Оксана', gender: 'female' }
+];
+
+console.log(filter(peopleByGender, isMale));
+
+
+const intervalId = setInterval(() => {
+    console.log(new Date());
+}, 3000);
+
+setTimeout(() => {
+    clearInterval(intervalId);
+    console.log('30 секунд прошло');
+}, 30000);
+
+
+function delayForSecond(callback) {
+    setTimeout(callback, 1000);
 }
 
-console.log(n);
-console.log(num);
+delayForSecond(function () {
+    console.log('Привет, Глеб!');
+});
 
-let firstFriday = 5;
 
-for (let day = firstFriday; day <= 31; day += 7) {
-    console.log(`Сегодня пятница, ${day}-е число. Необходимо подготовить отчет.`);
+function delayForSecondWithMessage(cb) {
+    setTimeout(() => {
+        console.log('Прошла одна секунда');
+        if (cb) {
+            cb();
+        }
+    }, 1000);
 }
+
+function sayHi(name) {
+    console.log(`Привет, ${name}!`);
+}
+
+delayForSecondWithMessage(() => sayHi('Глеб'));
